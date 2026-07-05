@@ -8,17 +8,34 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌶️</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;0,700;1,500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;0,700;1,500;1,600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <div class="grain"></div>
 
+<!-- Wiederverwendbares Chili-Logo als SVG-Definition -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="chiliGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff6a52"/>
+      <stop offset="0.55" stop-color="#e8342f"/>
+      <stop offset="1" stop-color="#a81c17"/>
+    </linearGradient>
+    <symbol id="chili" viewBox="0 0 48 54">
+      <path d="M18 6c2 3.4 4.7 5.4 8.4 6" fill="none" stroke="#5a8a34" stroke-width="3" stroke-linecap="round"/>
+      <path d="M24 9.5c2.2-1.6 4.6-1.8 7-.7" fill="none" stroke="#6aa03e" stroke-width="3" stroke-linecap="round"/>
+      <path d="M27.5 10.5c8.4 1.6 12.6 9.4 10.9 18.6C36.6 39.7 28.3 48 18.7 48 10.7 48 6 42.7 7.6 37c1.3-4.6 6.3-5.5 8.8-2.1 1.7 2.2 1.1 5 3.8 5.5 4.2.7 8.8-4.4 9.9-9.9 1-4.8-.9-9.4-3.6-12.6-2.3-2.6-1.5-8.3 1-7.4z" fill="url(#chiliGrad)"/>
+      <path d="M26 14.5c3.2 2.1 5 5.9 4.7 10.3" fill="none" stroke="#ffab9b" stroke-width="2.4" stroke-linecap="round" opacity="0.75"/>
+    </symbol>
+  </defs>
+</svg>
+
 <header class="site-header" id="top">
   <div class="topbar">
     <div class="wrap topbar-inner">
-      <span>Achim H. Unger</span>
+      <span class="topbar-name">Achim H. Unger</span>
       <span class="dot">·</span>
       <a href="tel:+491739112650">0173 911 26 50</a>
       <span class="dot">·</span>
@@ -26,8 +43,8 @@
     </div>
   </div>
   <nav class="wrap nav">
-    <a href="#top" class="logo">
-      arrabbi<span class="pepper">🌶</span>ata
+    <a href="#top" class="logo" aria-label="arrabbiata – Scharf auf Klartext">
+      <span class="logo-word">arrabb<svg class="logo-chili"><use href="#chili"/></svg>ata</span>
       <small>Scharf auf Klartext</small>
     </a>
     <button class="burger" id="burger" aria-label="Menü öffnen" aria-expanded="false">
@@ -48,7 +65,7 @@
   <!-- HERO -->
   <section class="hero">
     <div class="wrap hero-inner">
-      <p class="eyebrow">Konzeption · Text · Coaching</p>
+      <p class="eyebrow"><svg class="eyebrow-chili"><use href="#chili"/></svg> Konzeption · Text · Coaching</p>
       <h1>
         Klartext,<br>
         <span class="highlight">scharf serviert.</span>
@@ -67,13 +84,15 @@
       <span class="shape s1"></span>
       <span class="shape s2"></span>
       <span class="shape s3"></span>
+      <svg class="deco-chili dc1"><use href="#chili"/></svg>
+      <svg class="deco-chili dc2"><use href="#chili"/></svg>
     </div>
   </section>
 
   <!-- TEXTER / ABOUT -->
   <section id="texter" class="section">
     <div class="wrap">
-      <p class="eyebrow">Darum arrabbiata</p>
+      <p class="eyebrow"><svg class="eyebrow-chili"><use href="#chili"/></svg> Darum arrabbiata</p>
       <h2>Penne all'arrabbiata sind mein Leibgericht.</h2>
       <div class="about-grid">
         <div class="about-text">
@@ -114,7 +133,7 @@
   <!-- KUNDEN -->
   <section id="kunden" class="section section-alt">
     <div class="wrap">
-      <p class="eyebrow">Großartige Kunden</p>
+      <p class="eyebrow"><svg class="eyebrow-chili"><use href="#chili"/></svg> Großartige Kunden</p>
       <h2>Branchen, in denen ich zuhause bin.</h2>
       <p class="section-intro">
         Eine Auswahl von Kunden, für die ich arbeite bzw. gearbeitet habe.
@@ -130,11 +149,11 @@
   <!-- REFERENZEN -->
   <section id="referenzen" class="section">
     <div class="wrap">
-      <p class="eyebrow">Texte all'arrabbiata</p>
+      <p class="eyebrow"><svg class="eyebrow-chili"><use href="#chili"/></svg> Texte all'arrabbiata</p>
       <h2>Ein Auszug aus dem Archiv.</h2>
       <p class="section-intro">
         Kunde oben, Textauszug in der Mitte, Auftraggeber-Agentur darunter.
-        <em>arrabbiata</em> bedeutet: den Kunden direkt betreut.
+        <em>arrabbiata</em> bedeutet: den Kunden direkt betreut. Klick auf eine Box öffnet die Textprobe.
       </p>
       <div class="ref-tabs" id="refTabs"></div>
       <div class="ref-grid" id="refGrid"></div>
@@ -144,7 +163,7 @@
   <!-- NETZWERK -->
   <section id="netzwerk" class="section section-alt">
     <div class="wrap">
-      <p class="eyebrow">Coole Partner</p>
+      <p class="eyebrow"><svg class="eyebrow-chili"><use href="#chili"/></svg> Coole Partner</p>
       <h2>Im Netzwerk mehr als Text.</h2>
       <p class="section-intro">
         Im Netzwerk mit Kollegen biete ich annähernd Agenturleistungen an,
@@ -158,7 +177,7 @@
   <!-- KONTAKT -->
   <section id="kontakt" class="section kontakt-section">
     <div class="wrap kontakt-inner">
-      <p class="eyebrow">Als nächstes texte ich gern für Sie</p>
+      <p class="eyebrow"><svg class="eyebrow-chili"><use href="#chili"/></svg> Als nächstes texte ich gern für Sie</p>
       <h2>Melden Sie sich einfach.</h2>
       <div class="kontakt-grid">
         <a class="kontakt-card" href="tel:+491739112650">
@@ -171,11 +190,12 @@
           <span class="kontakt-label">E-Mail</span>
           <span class="kontakt-value">info@arrabbiata.de</span>
         </a>
-        <div class="kontakt-card">
+        <a class="kontakt-card" href="https://www.google.com/maps/search/?api=1&query=Dorfstra%C3%9Fe+8+37136+Holzerode" target="_blank" rel="noopener">
           <span class="kontakt-icon">📍</span>
           <span class="kontakt-label">Adresse</span>
           <span class="kontakt-value">Dorfstraße 8, 37136 Holzerode</span>
-        </div>
+          <span class="kontakt-hint">Auf Google Maps öffnen ↗</span>
+        </a>
       </div>
     </div>
   </section>
@@ -185,7 +205,7 @@
 <footer class="site-footer">
   <div class="wrap footer-inner">
     <div class="footer-brand">
-      arrabbi<span class="pepper">🌶</span>ata
+      <span class="logo-word">arrabb<svg class="logo-chili"><use href="#chili"/></svg>ata</span>
       <small>Scharf auf Klartext</small>
     </div>
     <button class="btn btn-ghost btn-small" id="impressumBtn">Impressum</button>

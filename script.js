@@ -1,10 +1,29 @@
+/* Ein einziger Reveal-Observer, den ALLE Render-Funktionen mitbenutzen.
+   Wichtig: auch dynamisch nachgerenderte Karten (Filter/Tab-Wechsel)
+   werden observiert, sonst blieben sie unsichtbar (opacity:0). */
+const revealObserver = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("in-view");
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  },
+  { threshold: 0.08, rootMargin: "0px 0px -40px 0px" }
+);
+
+function reveal(el) {
+  revealObserver.observe(el);
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   renderKunden();
   renderReferenzen();
   renderNetzwerk();
   initNav();
   initModals();
-  initScrollFx();
+  initStaticReveal();
 });
 
 /* ---------- KUNDEN ---------- */
@@ -26,12 +45,13 @@ function renderKunden() {
     groups.forEach((group, gi) => {
       const card = document.createElement("div");
       card.className = "kunden-card";
-      card.style.setProperty("--i", gi);
+      card.style.setProperty("--i", gi % 8);
       card.innerHTML = `
         <h3>${group.cat}</h3>
         <ul>${group.names.map((n) => `<li>${n}</li>`).join("")}</ul>
       `;
       grid.appendChild(card);
+      reveal(card);
     });
   }
 
@@ -65,14 +85,17 @@ function renderReferenzen() {
     group.items.forEach((item, i) => {
       const card = document.createElement("button");
       card.className = "ref-card";
+      card.type = "button";
       card.style.setProperty("--i", i);
       card.innerHTML = `
         <span class="ref-client">${item.client}</span>
         <span class="ref-title">${item.title}</span>
         <span class="ref-agency">${item.agency}</span>
+        <span class="ref-more">Textprobe lesen →</span>
       `;
       card.addEventListener("click", () => openTextModal(item));
       grid.appendChild(card);
+      reveal(card);
     });
   }
 
@@ -112,6 +135,7 @@ function renderNetzwerk() {
       </ul>
     `;
     grid.appendChild(card);
+    reveal(card);
   });
 }
 
@@ -171,21 +195,9 @@ function closeModal(id) {
   document.body.classList.remove("no-scroll");
 }
 
-/* ---------- SCROLL REVEAL ---------- */
-function initScrollFx() {
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("in-view");
-          observer.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.12 }
-  );
-
+/* ---------- STATISCHE ELEMENTE REVEALEN ---------- */
+function initStaticReveal() {
   document
-    .querySelectorAll(".section, .chip-card, .kunden-card, .ref-card, .netz-card, .kontakt-card")
-    .forEach((el) => observer.observe(el));
+    .querySelectorAll(".section, .chip-card, .kontakt-card")
+    .forEach((el) => reveal(el));
 }
